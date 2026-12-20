@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Force light mode for dashboard pages */
+:root, [data-theme] {
+  color-scheme: light;
+}
+
+/* ── Dashboard / app palette (Slate & Indigo) ── */
+:root {
+  --color-bg:            #FAFAF8;
+  --color-surface:       #F2F2EF;
+  --color-card:          #FFFFFF;
+  --color-text:          #0D1117;
+  --color-sub:           #3D4452;
+  --color-muted:         #8A909E;
+  --color-border:        #E4E4E0;
+  --color-border-strong: #C8C8C2;
+  --color-primary:       #6366F1;
+  --color-primary-dark:  #4F46E5;
+  --color-primary-light: #EEF2FF;
+  --color-accent:        #06B6D4;
+  --color-accent-light:  #ECFEFF;
+  --color-success:       #10B981;
+  --color-success-light: #D1FAE5;
+  --color-danger:        #EF4444;
+  --color-danger-light:  #FEE2E2;
+
+  --font-sans:    'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Section tokens — website sections use hardcoded ORYZO values in components */
+  --s-navbar:   #F7F5FF;
+  --s-hero:     #F7F5FF;
+  --s-actions:  #F7F5FF;
+  --s-video:    #F7F5FF;
+  --s-features: #F7F5FF;
+  --s-services: #F7F5FF;
+  --s-gallery:  #F7F5FF;
+  --s-how:      #F7F5FF;
+  --s-pricing:  #F7F5FF;
+  --s-footer:   #F7F5FF;
+
+  /* Shadows */
+  --shadow-sm:     0 1px 3px rgba(13,17,23,0.08), 0 1px 2px rgba(13,17,23,0.05);
+  --shadow-md:     0 4px 16px rgba(13,17,23,0.10), 0 2px 6px rgba(13,17,23,0.06);
+  --shadow-lg:     0 20px 48px rgba(13,17,23,0.14), 0 8px 16px rgba(13,17,23,0.08);
+  --shadow-indigo: 0 8px 32px rgba(99,102,241,0.30);
+
+  /* ── ORYZO tokens (available for website components that need vars) ── */
+  --color-studio-black:  #F7F5FF;
+  --color-warm-cream:    #1E1B4B;
+  --color-cork-shadow:   #DDD6FE;
+  --color-dark-cork:     #EDE9FE;
+  --color-burnt-sienna:  #DB2777;
+  --color-grey-brown:    #5B5B7E;
+
+  /* ── shadcn bridge ── */
+  --background:             var(--color-bg);
+  --foreground:             var(--color-text);
+  --card:                   var(--color-card);
+  --card-foreground:        var(--color-text);
+  --primary:                var(--color-primary);
+  --primary-foreground:     #FFFFFF;
+  --secondary:              var(--color-primary-light);
+  --secondary-foreground:   var(--color-primary-dark);
+  --muted:                  var(--color-surface);
+  --muted-foreground:       var(--color-muted);
+  --accent:                 var(--color-primary-light);
+  --accent-foreground:      var(--color-primary-dark);
+  --destructive:            var(--color-danger);
+  --destructive-foreground: #FFFFFF;
+  --border:                 var(--color-border);
+  --input:                  var(--color-border);
+  --ring:                   var(--color-primary);
+}
+
+/* Keep dashboard light even if OS is dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+    --color-bg:            #FAFAF8;
+    --color-surface:       #F2F2EF;
+    --color-card:          #FFFFFF;
+    --color-text:          #0D1117;
+    --color-sub:           #3D4452;
+    --color-muted:         #8A909E;
+    --color-border:        #E4E4E0;
+    --color-border-strong: #C8C8C2;
+    --color-primary:       #6366F1;
+    --color-primary-dark:  #4F46E5;
+    --color-primary-light: #EEF2FF;
+    --background:          #FAFAF8;
+    --foreground:          #0D1117;
+    --card:                #FFFFFF;
+    --card-foreground:     #0D1117;
+    --primary:             #6366F1;
+    --primary-foreground:  #FFFFFF;
+    --muted:               #F2F2EF;
+    --muted-foreground:    #8A909E;
+    --border:              #E4E4E0;
+    --input:               #E4E4E0;
+    --ring:                #6366F1;
+  }
+}
+
+@theme inline {
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body { font-size: 17px; }
+}
+
+h1 { @apply text-3xl md:text-5xl lg:text-6xl font-bold; }
+h2 { @apply text-2xl md:text-4xl lg:text-5xl font-bold; }
+h3 { @apply text-xl md:text-3xl lg:text-4xl font-semibold; }
+h4 { @apply text-lg md:text-2xl lg:text-3xl font-semibold; }
+h5 { @apply text-base md:text-xl lg:text-2xl font-semibold; }
+h6 { @apply text-sm md:text-lg lg:text-xl font-semibold; }
+
+@media (max-width: 767px) {
+  input, textarea, select { font-size: 16px; }
+}
+
+.appliance-chat button,
+.appliance-chat [role="button"] {
+  padding: unset;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.safe-area-top    { padding-top:    max(0.75rem, env(safe-area-inset-top,    0px)); }
+.safe-area-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); }
+
+.mobile-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.mobile-scroll-x::-webkit-scrollbar { display: none; }
+
+/* ── ORYZO website link defaults ────────────────────────
+   Website pages hardcode ORYZO colors; dashboard pages
+   use explicit Tailwind/component classes that override.  */
+a {
+  color: #1E1B4B;
+  text-decoration: none;
+}
+a:visited {
+  color: #1E1B4B;
+}
+a:hover {
+  color: #DB2777;
+}
+
+/* Dashboard pages get their own link colour via component styles */
+.dashboard-link { color: var(--color-primary); }
+.dashboard-link:hover { color: var(--color-primary-dark); }
+
+/* ── Scana colourful light theme ─────────────────────────── */
+:root {
+  --scana-gradient: linear-gradient(135deg, #6366F1 0%, #A855F7 55%, #EC4899 100%);
+  --sec-hero:
+    radial-gradient(60% 50% at 12% 18%, rgba(129,140,248,0.30) 0%, transparent 70%),
+    radial-gradient(50% 45% at 88% 12%, rgba(244,114,182,0.26) 0%, transparent 70%),
+    radial-gradient(55% 50% at 70% 92%, rgba(251,191,36,0.20) 0%, transparent 70%),
+    #F7F5FF;
+  --sec-features: linear-gradient(180deg, #F7F5FF 0%, #EEF2FF 100%);
+  --sec-services: linear-gradient(180deg, #FDF2F8 0%, #F5F3FF 100%);
+  --sec-how:      linear-gradient(180deg, #ECFEFF 0%, #EEF2FF 100%);
+  --sec-cta:
+    radial-gradient(50% 60% at 85% 20%, rgba(244,114,182,0.22) 0%, transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgba(99,102,241,0.20) 0%, transparent 70%),
+    linear-gradient(180deg, #FFF7ED 0%, #FDF2F8 100%);
+  --sec-footer:   linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%);
+  --sec-auth:
+    radial-gradient(70% 55% at 15% 15%, rgba(129,140,248,0.45) 0%, transparent 70%),
+    radial-gradient(60% 50% at 90% 40%, rgba(244,114,182,0.38) 0%, transparent 70%),
+    radial-gradient(60% 50% at 30% 95%, rgba(251,191,36,0.32) 0%, transparent 70%),
+    #F5F3FF;
+  --sec-band:     linear-gradient(135deg, #E0E7FF 0%, #FCE7F3 55%, #FEF3C7 100%);
+}
+
+.scana-wordmark {
+  background: var(--scana-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scana-btn {
+  background: var(--scana-gradient) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 28px rgba(168, 85, 247, 0.30);
+}
+
+@keyframes scana-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+@keyframes scana-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-4px) rotate(-3deg); }
+}
+@keyframes scana-glow {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+.scana-blink { animation: scana-blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+.scana-bob   { animation: scana-bob 3.2s ease-in-out infinite; }
+.scana-glow  { animation: scana-glow 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .scana-blink, .scana-bob, .scana-glow { animation: none; }
+}
